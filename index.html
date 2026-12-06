@@ -56,6 +56,8 @@ a.card:hover{border-color:var(--accent)}
 .post h4{font-size:1rem;margin-bottom:6px}
 .post p{color:var(--muted);font-size:.88rem}
 .post.empty{border-style:dashed}
+.post:only-child{grid-column:1/-1}
+
 .post .soon{position:static;display:inline-block;margin-bottom:6px}
 .panel{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--muted)}
 .panel b{display:block;color:var(--accent);font-size:1.1rem;margin-bottom:4px}
@@ -76,6 +78,9 @@ footer .counter img{display:inline-block;vertical-align:middle}
 #top{position:fixed;bottom:18px;inset-inline-start:18px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#1b1500;border:0;font-size:1.3rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
 #top.show{opacity:1;pointer-events:auto}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <header><div class="nav">
@@ -159,9 +164,9 @@ footer .counter img{display:inline-block;vertical-align:middle}
   }
   var vg=document.getElementById('v-grid'), sg=document.getElementById('s-grid');
   if(C.videos && C.videos.length){ vg.innerHTML = cards(C.videos.slice(0,8),'v'); document.getElementById('v-lead').textContent='آخر الفيديوهات من القناة'; }
-  else { vg.innerHTML = empties(4); document.getElementById('v-lead').textContent='القناة لسه جديدة. أول الحلقات قريبا، وهتظهر هنا أول ما تنزل.'; }
+  else { vg.innerHTML = ''; document.getElementById('v-lead').textContent='أول الحلقات هتظهر هنا أول ما تنزل.'; }
   if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts.slice(0,10),'s'); document.getElementById('s-lead').textContent='آخر الشورتس'; }
-  else { sg.innerHTML = empties(5); document.getElementById('s-lead').textContent='أول الشورتس قريبا. اشترك عشان توصلك أول ما تنزل.'; }
+  else { sg.innerHTML = ''; document.getElementById('s-lead').textContent='أول الشورتس هتظهر هنا أول ما تنزل.'; }
   var pl=document.getElementById('posts');
   if(pl){
     if(C.posts && C.posts.length){
