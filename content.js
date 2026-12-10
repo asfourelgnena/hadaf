@@ -3,15 +3,82 @@
 // ولإضافة خبر أو مقال: {url:'articles/اسم-الصفحة.html', title:'العنوان', summary:'سطرين عن الخبر'}
 // الأحدث الأول. لو القوائم فاضية الموقع بيعرض علامة "قريبا".
 window.SITE_CONTENT = {
-  videos: [
-    {id:'AIyURDLdG_w', title:'ليه الزمالك آخر مجموعته في كأس مصر؟'}
-  ],
+  videos: [],
   shorts: [
-    {id:'-unS8bSCmAM', title:'الزمالك ومولودية الجزائر: مين هيتصدر المجموعة الجمعة؟'}
+    {id:'czaV6fzO_d0', title:'قمة الجولة العاشرة: الزمالك والمصري واحد لواحد، بانزا في الأولى والقرموطي رد بصاروخية'},
+    {id:'JY75Xaaau1M', title:'الجولة العاشرة: الأهلي تلاتة نظيفة على الجونة والاتحاد وإنبي اتنين لكل فريق'},
+    {id:'i5O5q3a5NJI', title:'الجولة العاشرة بتبدأ الثلاثاء: مواعيد ١٠ ماتشات في ٣ أيام'},
+    {id:'K-IPA9xaORU', title:'جدول الدوري بعد ٩ جولات: الترتيب كامل قبل الجولة ١٠'},
+    {id:'-unS8bSCmAM', title:'الزمالك ومولودية الجزائر: مين هيتصدر المجموعة الجمعة؟'},
+    {id:'AIyURDLdG_w', title:'ليه الزمالك آخر مجموعته في كأس مصر؟'}
   ],
   posts: [
     {url:'articles/round-10-day2.html', title:'الزمالك اتعادل مع المصري وبيراميدز لسه متصدر.. الجولة العاشرة كملت يومها التاني', summary:'نتايج الأربعاء ٩ ديسمبر: الزمالك ١-١ المصري البورسعيدي، ومودرن سبورت ٠-٠ القناة، والجدول كامل بعد ماتشات اليوم وترتيب الهدافين.'},
     {url:'articles/round-10-day1.html', title:'الجولة العاشرة كملت أول يوم: البنك الأهلي تلاتة نظيفة والاتحاد وإنبي اتنين لكل فريق', summary:'نتايج أربع ماتشات وجدول الترتيب والهدافين بعد الثلاثاء ٨ ديسمبر، والشورت مدموج تحت المقدمة.'},
     {url:'articles/zamalek-group-2.html', title:'الزمالك في الصدارة بـ٦ نقاط.. المصري الأربعاء ويانج أفريكانز ١٩ ديسمبر', summary:'ترتيب المجموعة بعد الجولة الثانية، ومواعيد الملفين الجايين في ديسمبر.'}
-  ]
+  ],
+  // جدول الدوري: نفس أرقام مقال "الجولة العاشرة كملت يومها التاني" المنشور ٩ ديسمبر ٢٠٢٦
+  league: {
+    updated:'بعد ماتشات الأربعاء ٩ ديسمبر ٢٠٢٦',
+    sourceUrl:'articles/round-10-day2.html',
+    table:[
+      ['١','بيراميدز','٩','٢٧'],['٢','الزمالك','١٠','٢٣'],['٣','الأهلي','٩','٢٠'],
+      ['٤','سيراميكا كليوباترا','١٠','١٩'],['٥','الاتحاد السكندري','١٠','١٦'],
+      ['٦','المقاولون العرب','١٠','١٥'],['٧','البنك الأهلي','١٠','١٥'],['٨','مودرن سبورت','١٠','١٥'],
+      ['٩','المصري البورسعيدي','١٠','١٣'],['١٠','سموحة','٩','١٢'],['١١','زد','٩','١٢'],
+      ['١٢','الشرقية إنبي','١٠','١١'],['١٣','غزل المحلة','٩','١٠'],['١٤','طلائع الجيش','١٠','١٠'],
+      ['١٥','وادي دجلة','١٠','٩'],['١٦','القناة','١٠','٩'],['١٧','بتروجت','٩','٩'],
+      ['١٨','بترول أسيوط','٩','٦'],['١٩','أبو قير للأسمدة','٩','٥'],['٢٠','الجونة','١٠','٣']
+    ],
+    scorers:[
+      ['١','محمود ممدوح','مودرن سبورت','٨'],
+      ['٢','صلاح محسن','المصري البورسعيدي','٦'],
+      ['٣','أحمد ياسر ريان','البنك الأهلي','٤'],
+      ['٣','حسام حسن','الاتحاد السكندري','٤'],
+      ['٣','إدريسا تيام','المقاولون العرب','٤'],
+      ['٣','ماولي وايو','القناة','٤']
+    ]
+  }
 };
+
+// رسم جدول الدوري مكان البلوك المؤقت في قسم "أخبار الكورة"
+(function(){
+  var C = window.SITE_CONTENT;
+  if(!C || !C.league) return;
+  var panel = document.querySelector('#extra .panel');
+  if(!panel) return;
+  var L = C.league;
+  function rows(list){
+    return list.map(function(r,i){
+      return '<tr'+(i<3?' class="top"':'')+'><td class="r">'+r[0]+'</td><td class="tm">'+r[1]+'</td><td>'+r[2]+'</td><td class="pts">'+r[3]+'</td></tr>';
+    }).join('');
+  }
+  var html = '<style>'
+   + '#extra .lt{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:18px}'
+   + '#extra .lt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--bg2)}'
+   + '#extra .lt-h b{color:var(--accent);font-size:1.05rem}'
+   + '#extra .lt-h span{color:var(--muted);font-size:.82rem;font-weight:700}'
+   + '#extra .lt-wrap{display:grid;grid-template-columns:1fr}'
+   + '@media(min-width:820px){#extra .lt-wrap{grid-template-columns:1.35fr 1fr}}'
+   + '#extra .lt-col{padding:6px 6px 14px;overflow-x:auto}'
+   + '#extra .lt-col+.lt-col{border-top:2px solid var(--line)}'
+   + '@media(min-width:820px){#extra .lt-col+.lt-col{border-top:0;border-inline-start:2px solid var(--line)}}'
+   + '#extra table{width:100%;border-collapse:collapse;font-size:.95rem}'
+   + '#extra th{color:var(--accent);font-size:.8rem;text-align:right;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}'
+   + '#extra td{padding:7px 10px;border-bottom:1px solid rgba(29,77,52,.6);white-space:nowrap}'
+   + '#extra td.r{color:var(--muted);width:34px;font-weight:700}'
+   + '#extra td.tm{font-weight:700}'
+   + '#extra td.pts{color:var(--accent);font-weight:800}'
+   + '#extra tr.top td{background:rgba(242,199,92,.07)}'
+   + '#extra .lt-note{padding:12px 16px;color:var(--muted);font-size:.82rem;border-top:2px solid var(--line);background:var(--bg2)}'
+   + '#extra .lt-note a{color:var(--accent);text-decoration:underline}'
+   + '</style>'
+   + '<div class="lt"><div class="lt-h"><b>جدول الدوري المصري الممتاز</b><span>'+L.updated+'</span></div>'
+   + '<div class="lt-wrap">'
+   + '<div class="lt-col"><table><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>نقاط</th></tr></thead><tbody>'+rows(L.table)+'</tbody></table></div>'
+   + '<div class="lt-col"><table><thead><tr><th>#</th><th>الهداف</th><th>الفريق</th><th>أهداف</th></tr></thead><tbody>'+rows(L.scorers)+'</tbody></table></div>'
+   + '</div>'
+   + '<div class="lt-note">الأرقام دي من تغطيتنا للجولة العاشرة: <a href="'+L.sourceUrl+'">تقرير ماتشات الأربعاء ٩ ديسمبر</a>. ١٢ فريق لعبوا ١٠ ماتشات والباقي ٩، والترتيب عند تساوي النقاط بفارق الأهداف. الجدول بيتحدث بعد كل جولة من مصادر معتمدة.</div>'
+   + '</div>';
+  panel.outerHTML = html;
+})();
