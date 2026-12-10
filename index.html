@@ -119,7 +119,72 @@ footer .counter img{display:inline-block;vertical-align:middle}
     <div class="post empty"><span class="soon">قريبا</span><h4>تحليل ونقد كروي</h4><p>رأينا في أهم أحداث الأسبوع.</p></div>
     <div class="post empty"><span class="soon">قريبا</span><h4>أرقام وإحصائيات</h4><p>أهداف وهدافين وترتيب، بشكل واضح.</p></div>
   </div>
-  <div class="panel" style="margin-top:18px"><b>جدول الدوري</b>صفحة جدول الدوري المصري وصفحات الأندية بتتجهز، وهتتنزل مع بداية النشر بأرقام من مصادر معتمدة.</div>
+  <style>
+#extra .lt{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:18px}
+#extra .lt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--bg2)}
+#extra .lt-h b{color:var(--accent);font-size:1.05rem}
+#extra .lt-h span{color:var(--muted);font-size:.82rem;font-weight:700}
+#extra .lt-wrap{display:grid;gap:0;grid-template-columns:1fr}
+@media(min-width:820px){#extra .lt-wrap{grid-template-columns:1.35fr 1fr}}
+#extra .lt-col{padding:6px 6px 14px;overflow-x:auto}
+#extra .lt-col+.lt-col{border-top:2px solid var(--line)}
+@media(min-width:820px){#extra .lt-col+.lt-col{border-top:0;border-inline-start:2px solid var(--line)}}
+#extra table{width:100%;border-collapse:collapse;font-size:.95rem}
+#extra th{color:var(--accent);font-size:.8rem;text-align:right;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+#extra td{padding:7px 10px;border-bottom:1px solid rgba(29,77,52,.6);white-space:nowrap}
+#extra td.r{color:var(--muted);width:34px;font-weight:700}
+#extra td.tm{font-weight:700}
+#extra td.pts{color:var(--accent);font-weight:800}
+#extra tr.top td{background:rgba(242,199,92,.07)}
+#extra .lt-note{padding:12px 16px;color:var(--muted);font-size:.82rem;border-top:2px solid var(--line);background:var(--bg2)}
+#extra .lt-note a{color:var(--accent);text-decoration:underline}
+</style>
+<div class="lt">
+  <div class="lt-h"><b>جدول الدوري المصري الممتاز</b><span>بعد ماتشات الأربعاء ٩ ديسمبر ٢٠٢٦</span></div>
+  <div class="lt-wrap">
+    <div class="lt-col">
+      <table>
+        <thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>نقاط</th></tr></thead>
+        <tbody>
+<tr class="top"><td class="r">١</td><td class="tm">بيراميدز</td><td>٩</td><td class="pts">٢٧</td></tr>
+<tr class="top"><td class="r">٢</td><td class="tm">الزمالك</td><td>١٠</td><td class="pts">٢٣</td></tr>
+<tr class="top"><td class="r">٣</td><td class="tm">الأهلي</td><td>٩</td><td class="pts">٢٠</td></tr>
+<tr><td class="r">٤</td><td class="tm">سيراميكا كليوباترا</td><td>١٠</td><td class="pts">١٩</td></tr>
+<tr><td class="r">٥</td><td class="tm">الاتحاد السكندري</td><td>١٠</td><td class="pts">١٦</td></tr>
+<tr><td class="r">٦</td><td class="tm">المقاولون العرب</td><td>١٠</td><td class="pts">١٥</td></tr>
+<tr><td class="r">٧</td><td class="tm">البنك الأهلي</td><td>١٠</td><td class="pts">١٥</td></tr>
+<tr><td class="r">٨</td><td class="tm">مودرن سبورت</td><td>١٠</td><td class="pts">١٥</td></tr>
+<tr><td class="r">٩</td><td class="tm">المصري البورسعيدي</td><td>١٠</td><td class="pts">١٣</td></tr>
+<tr><td class="r">١٠</td><td class="tm">سموحة</td><td>٩</td><td class="pts">١٢</td></tr>
+<tr><td class="r">١١</td><td class="tm">زد</td><td>٩</td><td class="pts">١٢</td></tr>
+<tr><td class="r">١٢</td><td class="tm">الشرقية إنبي</td><td>١٠</td><td class="pts">١١</td></tr>
+<tr><td class="r">١٣</td><td class="tm">غزل المحلة</td><td>٩</td><td class="pts">١٠</td></tr>
+<tr><td class="r">١٤</td><td class="tm">طلائع الجيش</td><td>١٠</td><td class="pts">١٠</td></tr>
+<tr><td class="r">١٥</td><td class="tm">وادي دجلة</td><td>١٠</td><td class="pts">٩</td></tr>
+<tr><td class="r">١٦</td><td class="tm">القناة</td><td>١٠</td><td class="pts">٩</td></tr>
+<tr><td class="r">١٧</td><td class="tm">بتروجت</td><td>٩</td><td class="pts">٩</td></tr>
+<tr><td class="r">١٨</td><td class="tm">بترول أسيوط</td><td>٩</td><td class="pts">٦</td></tr>
+<tr><td class="r">١٩</td><td class="tm">أبو قير للأسمدة</td><td>٩</td><td class="pts">٥</td></tr>
+<tr><td class="r">٢٠</td><td class="tm">الجونة</td><td>١٠</td><td class="pts">٣</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lt-col">
+      <table>
+        <thead><tr><th>#</th><th>الهداف</th><th>الفريق</th><th>أهداف</th></tr></thead>
+        <tbody>
+<tr class="top"><td class="r">١</td><td class="tm">محمود ممدوح</td><td>مودرن سبورت</td><td class="pts">٨</td></tr>
+<tr class="top"><td class="r">٢</td><td class="tm">صلاح محسن</td><td>المصري البورسعيدي</td><td class="pts">٦</td></tr>
+<tr class="top"><td class="r">٣</td><td class="tm">أحمد ياسر ريان</td><td>البنك الأهلي</td><td class="pts">٤</td></tr>
+<tr><td class="r">٣</td><td class="tm">حسام حسن</td><td>الاتحاد السكندري</td><td class="pts">٤</td></tr>
+<tr><td class="r">٣</td><td class="tm">إدريسا تيام</td><td>المقاولون العرب</td><td class="pts">٤</td></tr>
+<tr><td class="r">٣</td><td class="tm">ماولي وايو</td><td>القناة</td><td class="pts">٤</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="lt-note">الأرقام دي من تغطيتنا للجولة العاشرة: <a href="articles/round-10-day2.html">تقرير ماتشات الأربعاء ٩ ديسمبر</a>. ١٢ فريق لعبوا ١٠ ماتشات والباقي ٩، والترتيب عند تساوي النقاط بفارق الأهداف. الجدول بيتحدث بعد كل جولة من مصادر معتمدة.</div>
+</div>
 </section>
 
 <section id="about">
@@ -164,8 +229,8 @@ footer .counter img{display:inline-block;vertical-align:middle}
   }
   var vg=document.getElementById('v-grid'), sg=document.getElementById('s-grid');
   if(C.videos && C.videos.length){ vg.innerHTML = cards(C.videos.slice(0,8),'v'); document.getElementById('v-lead').textContent='آخر الفيديوهات من القناة'; }
-  else { vg.innerHTML = ''; document.getElementById('v-lead').textContent='أول الحلقات هتظهر هنا أول ما تنزل.'; }
-  if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts.slice(0,10),'s'); document.getElementById('s-lead').textContent='آخر الشورتس'; }
+  else { var vs=document.getElementById('videos'); if(vs) vs.style.display='none'; var vl=document.querySelector('.links a[href="#videos"]'); if(vl) vl.style.display='none'; }
+  if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts.slice(0,10),'s'); document.getElementById('s-lead').textContent='آخر الشورتس — دوس على أي واحد يتفتح على يوتيوب.'; }
   else { sg.innerHTML = ''; document.getElementById('s-lead').textContent='أول الشورتس هتظهر هنا أول ما تنزل.'; }
   var pl=document.getElementById('posts');
   if(pl){
