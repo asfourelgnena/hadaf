@@ -190,15 +190,15 @@ footer .counter img{display:inline-block;vertical-align:middle}
 <section id="about">
   <h2 class="st">عن القناة</h2>
   <div class="about">
-    <div class="box"><h3>إحنا مين؟</h3><p>قناة أخبار ونقد كروي. بنقدم خبر الكورة في ٣٠ ثانية، بصوت مصري قريب من الشباب، من غير ما نعيد بث أي ماتش.</p></div>
-    <div class="box"><h3>بنغطي إيه؟</h3><ul><li>الدوري المصري الممتاز أولا</li><li>أهم الدوريات العالمية</li><li>المنتخب المصري</li><li>أخبار وأرقام وتحليل سريع</li></ul></div>
+    <div class="box"><h3>عن المنصة</h3><p>هدف منصة رياضية تقدم أخبار الكرة وتحليلاتها في صيغة مختصرة، دون إعادة بث المباريات أو استخدام مواد محمية بحقوق الغير.</p></div>
+    <div class="box"><h3>التغطية</h3><ul><li>الدوري المصري الممتاز أولا</li><li>أهم الدوريات العالمية</li><li>المنتخب المصري</li><li>أخبار وأرقام وتحليل سريع</li></ul></div>
   </div>
-<p class="note">الأخبار بتتكتب بأسلوبنا من مصادر معروفة، والمصادر بتتذكر تحت كل خبر. شعارات الأندية والبطولات بتتعرض لأغراض الإخبار فقط وتتبع أصحابها.</p>
+<p class="note">الأخبار تُكتب بأسلوب المنصة من مصادر معروفة، والمصادر تُذكر تحت كل خبر. شعارات الأندية والبطولات تُعرض لأغراض إخبارية فقط وتتبع أصحابها.</p>
 </section>
 
 <div class="big-cta">
-  <h2>متابعة الكورة أسهل معانا</h2>
-  <p>اشترك وفعّل الجرس عشان توصلك الأخبار أول بأول.</p>
+  <h2>متابعة الكورة أسهل</h2>
+  <p>الاشتراك في القناة وتفعيل الجرس يوصل الأخبار أولا بأول.</p>
   <a class="btn" href="https://www.youtube.com/@AlHadafAlDahabi?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
 </div>
 
@@ -230,7 +230,7 @@ footer .counter img{display:inline-block;vertical-align:middle}
   var vg=document.getElementById('v-grid'), sg=document.getElementById('s-grid');
   if(C.videos && C.videos.length){ vg.innerHTML = cards(C.videos.slice(0,8),'v'); document.getElementById('v-lead').textContent='آخر الفيديوهات من القناة'; }
   else { var vs=document.getElementById('videos'); if(vs) vs.style.display='none'; var vl=document.querySelector('.links a[href="#videos"]'); if(vl) vl.style.display='none'; }
-  if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts.slice(0,10),'s'); document.getElementById('s-lead').textContent='آخر الشورتس — دوس على أي واحد يتفتح على يوتيوب.'; }
+  if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts.slice(0,10),'s'); document.getElementById('s-lead').textContent='آخر الشورتس — الضغط على أي شورت يفتحه على يوتيوب.'; }
   else { sg.innerHTML = ''; document.getElementById('s-lead').textContent='أول الشورتس هتظهر هنا أول ما تنزل.'; }
   var pl=document.getElementById('posts');
   if(pl){
