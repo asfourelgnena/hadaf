@@ -142,6 +142,12 @@ footer .counter img{display:inline-block;vertical-align:middle}
 .art-nav{border-top:2px solid var(--line);color:var(--muted)}
 .art-nav a{color:var(--accent)}
 .crumb{color:var(--muted)}.crumb a{color:var(--accent)}
+
+/* visit counter badge (once per visitor per day) */
+.vcb{display:inline-flex;align-items:stretch;vertical-align:middle;border-radius:4px;overflow:hidden;height:20px;font:11px/20px Verdana,Geneva,DejaVu Sans,sans-serif;direction:ltr}
+.vcb[hidden]{display:none}
+.vcb .vcb-l{background:#222222;color:#fff;padding:0 6px;font-weight:700;letter-spacing:.2px}
+.vcb .vcb-n{background:#f2c75c;color:#333;padding:0 7px;min-width:26px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -294,12 +300,33 @@ footer .counter img{display:inline-block;vertical-align:middle}
 
 <footer>
   <p>الهدف الذهبي جزء من ستوديو عصفور</p>
-  <div class="counter"><span>عدد الزيارات</span><img src="https://hits.sh/asfourelgnena.github.io/hadaf.svg?label=%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA&color=f2c75c&labelColor=222222" alt="عداد الزيارات" loading="lazy"></div>
+  <div class="counter"><span>عدد الزيارات</span><span class="vcb" id="vcb" hidden><span class="vcb-l">زيارات</span><span class="vcb-n" id="vcb-n">0</span></span></div>
 <p class="asfour-credit" dir="ltr" style="text-align:center;margin:12px auto;font:600 .85rem/1.4 system-ui,sans-serif;opacity:.9">Made by <a href="https://asfourelgnena.github.io/asfourstudio/" style="color:inherit;text-decoration:underline">Asfour Studio</a></p>
 </footer>
 <script>
 (function(){var b=document.getElementById('top')||document.getElementById('toTop')||document.getElementById('top-btn');
 if(b){window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>420)});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});}})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('vcb'),num=document.getElementById('vcb-n');
+  if(!box||!num||!window.fetch){return}
+  var KEY='vc_day_hadaf';
+  function f(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  var t=today(),seen=null;
+  try{seen=localStorage.getItem(KEY)}catch(e){}
+  var url='https://abacus.jasoncameron.dev/'+(seen===t?'get':'hit')+'/elhadaf/visits';
+  fetch(url,{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||typeof d.value!=='number'||!isFinite(d.value)){return}
+      num.textContent=f(d.value);
+      box.hidden=false;
+      if(seen!==t){try{localStorage.setItem(KEY,t)}catch(e){}}
+    })
+    .catch(function(){});
+})();
 </script>
 </body>
 </html>
