@@ -53,7 +53,7 @@ window.SITE_CONTENT = {
 (function(){
   var C = window.SITE_CONTENT;
   if(!C || !C.league) return;
-  var panel = document.querySelector('#extra .panel');
+  var panel = document.querySelector('#extra .panel') || document.querySelector('#extra .lt');
   if(!panel) return;
   var L = C.league;
   function rows(list){
