@@ -235,7 +235,7 @@ footer .counter img{display:inline-block;vertical-align:middle}
   function cards(list, kind, n){
     var h='';
     list.forEach(function(v){
-      h += '<a class="card" target="_blank" rel="noopener" href="https://www.youtube.com/'+(kind==='s'?'shorts/':'watch?v=')+esc(v.id)+'"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg"><span class="play">▶</span></div><p>'+esc(v.title)+'</p></a>';
+      h += '<a class="card" target="_blank" rel="noopener" href="https://www.youtube.com/'+(kind==='s'?'shorts/':'watch?v=')+esc(v.id)+'"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg"><span class="play">▶</span></div><p>'+esc(v.title)+(v.date?'<span style="opacity:.65;font-size:.8em;margin-inline-start:6px">'+esc(v.date)+'</span>':'')+'</p></a>';
     });
     return h;
   }
@@ -247,7 +247,7 @@ footer .counter img{display:inline-block;vertical-align:middle}
   var vg=document.getElementById('v-grid'), sg=document.getElementById('s-grid');
   if(C.videos && C.videos.length){ vg.innerHTML = cards(C.videos.slice(0,8),'v'); document.getElementById('v-lead').textContent='آخر الفيديوهات من القناة'; }
   else { var vs=document.getElementById('videos'); if(vs) vs.style.display='none'; var vl=document.querySelector('.links a[href="#videos"]'); if(vl) vl.style.display='none'; }
-  if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts.slice(0,10),'s'); document.getElementById('s-lead').textContent='آخر الشورتس — الضغط على أي شورت يفتحه على يوتيوب.'; }
+  if(C.shorts && C.shorts.length){ sg.innerHTML = cards(C.shorts,'s'); document.getElementById('s-lead').textContent='آخر الشورتس — الضغط على أي شورت يفتحه على يوتيوب.'; }
   else { sg.innerHTML = ''; document.getElementById('s-lead').textContent='أول الشورتس هتظهر هنا أول ما تنزل.'; }
   var pl=document.getElementById('posts');
   if(pl){
