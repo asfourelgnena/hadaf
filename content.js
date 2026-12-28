@@ -103,7 +103,7 @@ window.SITE_CONTENT = {
   var C = window.SITE_CONTENT;
   if(!C || !C.league) return;
   var panel = document.querySelector('#extra .panel') || document.querySelector('#extra .lt');
-  if(!panel) return;
+  if(!panel){ var host = document.getElementById('extra'); if(!host) return; panel = document.createElement('div'); host.appendChild(panel); }
   var L = C.league;
   function rows(list){
     return list.map(function(r,i){
