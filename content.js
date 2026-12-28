@@ -120,7 +120,7 @@ window.SITE_CONTENT = {
    + '#extra .lt-col{padding:6px 6px 14px;overflow-x:auto}'
    + '#extra .lt-col+.lt-col{border-top:2px solid var(--line)}'
    + '@media(min-width:820px){#extra .lt-col+.lt-col{border-top:0;border-inline-start:2px solid var(--line)}}'
-   + '#extra table{width:100%;border-collapse:collapse;font-size:.95rem}' + '#extra .lt-col table{height:100%}'
+   + '#extra table{width:100%;border-collapse:collapse;font-size:.95rem}' + '#extra .lt-col:nth-child(2){display:flex;align-items:center}'
    + '#extra th{color:var(--accent);font-size:.8rem;text-align:right;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}'
    + '#extra td{padding:7px 10px;border-bottom:1px solid rgba(29,77,52,.6);white-space:nowrap}'
    + '#extra td.r{color:var(--muted);width:34px;font-weight:700}'
