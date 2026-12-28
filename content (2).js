@@ -103,7 +103,7 @@ window.SITE_CONTENT = {
   var C = window.SITE_CONTENT;
   if(!C || !C.league) return;
   var panel = document.querySelector('#extra .panel') || document.querySelector('#extra .lt');
-  if(!panel) return;
+  if(!panel){ var host = document.getElementById('extra'); if(!host) return; panel = document.createElement('div'); host.appendChild(panel); }
   var L = C.league;
   function rows(list){
     return list.map(function(r,i){
@@ -115,7 +115,7 @@ window.SITE_CONTENT = {
    + '#extra .lt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--bg2)}'
    + '#extra .lt-h b{color:var(--accent);font-size:1.05rem}'
    + '#extra .lt-h span{color:var(--muted);font-size:.82rem;font-weight:700}'
-   + '#extra .lt-wrap{display:grid;grid-template-columns:1fr}'
+   + '#extra .lt-wrap{display:grid;grid-template-columns:1fr;align-items:center}'
    + '@media(min-width:820px){#extra .lt-wrap{grid-template-columns:1.35fr 1fr}}'
    + '#extra .lt-col{padding:6px 6px 14px;overflow-x:auto}'
    + '#extra .lt-col+.lt-col{border-top:2px solid var(--line)}'
