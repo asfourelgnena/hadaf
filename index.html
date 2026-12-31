@@ -74,7 +74,11 @@ footer{text-align:center;padding:26px 18px 90px;color:var(--muted);font-size:.8r
 footer .counter{margin-top:10px}
 footer .counter span{font-size:.75rem;margin-inline-end:8px;vertical-align:middle}
 footer .counter img{display:inline-block;vertical-align:middle}
-@media(max-width:699px){.nav .links a:not(.btn){display:none}.nav .brand{font-size:1.05rem}.hero img.lg{width:96px;height:96px;margin-top:-56px}}
+@media(max-width:699px){.nav .links a:not(.btn){display:inline;}.nav .brand{font-size:1.05rem}.hero img.lg{width:96px;height:96px;margin-top:-56px}
+  .nav{flex-wrap:wrap}
+  .nav .links{width:100%;margin-inline-start:0;justify-content:center;flex-wrap:wrap;overflow:visible}
+  .nav .links a{white-space:nowrap}
+}
 #top{position:fixed;bottom:18px;inset-inline-start:18px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#1b1500;border:0;font-size:1.3rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
 #top.show{opacity:1;pointer-events:auto}
 </style>
@@ -98,7 +102,7 @@ footer .counter img{display:inline-block;vertical-align:middle}
   <div class="cta"><a class="btn" href="https://www.youtube.com/@AlHadafAlDahabi?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a><a class="btn ghost" href="https://www.youtube.com/@AlHadafAlDahabi" target="_blank" rel="noopener">افتح القناة على يوتيوب</a></div>
 </div>
 
-<div class="promo-block">
+<div class="promo-block" id="promo">
   <div class="promo-frame">
   <iframe src="https://www.youtube-nocookie.com/embed/1peop8AVJfo" title="برومو الهدف الذهبي — El Hadaf El Zahabi" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
